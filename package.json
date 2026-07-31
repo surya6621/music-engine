@@ -1,0 +1,14 @@
+{
+  "name": "music-app-fullstack",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm run dev --workspace frontend",
+    "backend": "npm run dev --workspace backend",
+    "start": "npm run start --workspace backend"
+  },
+  "workspaces": [
+    "frontend",
+    "backend"
+  ]
+}

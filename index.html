@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Offline Music</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">M</div>
+          <div>
+            <p>Offline</p>
+            <h1>Music</h1>
+          </div>
+        </div>
+
+        <label class="import-button">
+          <input id="filePicker" type="file" accept="audio/*" multiple />
+          <span>Import songs</span>
+        </label>
+
+        <label class="import-button secondary">
+          <input id="folderPicker" type="file" accept="audio/*" multiple webkitdirectory />
+          <span>Import folder</span>
+        </label>
+
+        <nav class="library-stats" aria-label="Library summary">
+          <div>
+            <strong id="songCount">0</strong>
+            <span>Songs</span>
+          </div>
+          <div>
+            <strong id="queueCount">0</strong>
+            <span>In queue</span>
+          </div>
+        </nav>
+
+        <section class="settings-panel" aria-label="Playback settings">
+          <div class="setting-row">
+            <div>
+              <strong>Crossfade</strong>
+              <span id="crossfadeValue">6s</span>
+            </div>
+            <input id="crossfadeSlider" type="range" min="0" max="12" value="6" />
+          </div>
+          <label class="switch-row">
+            <span>Smart crossfade</span>
+            <input id="smartFadeToggle" type="checkbox" checked />
+          </label>
+          <div class="smart-readout">
+            <strong id="smartFadeValue">Auto 6.0s</strong>
+            <span>Adapts fade time and curve for each song change.</span>
+          </div>
+          <label class="switch-row">
+            <span>Gapless preload</span>
+            <input id="gaplessToggle" type="checkbox" checked />
+          </label>
+          <label class="switch-row">
+            <span>Remember session</span>
+            <input id="rememberToggle" type="checkbox" checked />
+          </label>
+        </section>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <div class="search-wrap">
+            <span>Search</span>
+            <input id="searchInput" type="search" placeholder="Search local music" />
+          </div>
+          <div class="mode-tabs" role="group" aria-label="Library view">
+            <button class="active" data-view="library">Library</button>
+            <button data-view="queue">Queue</button>
+          </div>
+        </header>
+
+        <section class="now-playing">
+          <div class="cover-art" id="coverArt">
+            <span>M</span>
+          </div>
+          <div class="track-copy">
+            <p id="statusLabel">Ready for offline playback</p>
+            <h2 id="trackTitle">Import your music</h2>
+            <span id="trackArtist">MP3, WAV, M4A, FLAC when your browser supports it</span>
+          </div>
+          <div class="audio-bars" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </section>
+
+        <section class="controls" aria-label="Player controls">
+          <div class="time-row">
+            <span id="currentTime">0:00</span>
+            <input id="seekSlider" type="range" min="0" max="1000" value="0" />
+            <span id="durationTime">0:00</span>
+          </div>
+          <div class="button-row">
+            <button id="shuffleButton" class="icon-button" title="Shuffle">S</button>
+            <button id="previousButton" class="icon-button" title="Previous">Prev</button>
+            <button id="playButton" class="play-button" title="Play">Play</button>
+            <button id="nextButton" class="icon-button" title="Next">Next</button>
+            <button id="repeatButton" class="icon-button" title="Repeat">R</button>
+          </div>
+          <div class="volume-row">
+            <span>Volume</span>
+            <input id="volumeSlider" type="range" min="0" max="1" step="0.01" value="0.86" />
+          </div>
+        </section>
+
+        <section class="content-grid">
+          <div class="section-head">
+            <div>
+              <p id="viewEyebrow">Local files</p>
+              <h3 id="viewTitle">Library</h3>
+            </div>
+            <button id="playAllButton">Play all</button>
+          </div>
+          <div id="emptyState" class="empty-state">
+            <strong>No music imported yet</strong>
+            <span>Choose songs or an entire folder. Everything stays on this device.</span>
+          </div>
+          <div id="trackList" class="track-list" aria-live="polite"></div>
+        </section>
+      </main>
+    </div>
+
+    <audio id="audioA" preload="auto"></audio>
+    <audio id="audioB" preload="auto"></audio>
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,687 @@
+:root {
+  /* Theme variables: change these colors to restyle the whole app. */
+  color-scheme: light;
+  --page: #f5f5f7;
+  --surface: rgba(255, 255, 255, 0.78);
+  --surface-solid: #ffffff;
+  --sidebar: rgba(246, 246, 248, 0.9);
+  --line: rgba(60, 60, 67, 0.14);
+  --line-strong: rgba(60, 60, 67, 0.24);
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  --subtle: #8e8e93;
+  --accent: #fa243c;
+  --accent-soft: rgba(250, 36, 60, 0.12);
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 16% 8%, rgba(255, 73, 98, 0.22), transparent 24rem),
+    radial-gradient(circle at 86% 18%, rgba(255, 179, 194, 0.24), transparent 26rem),
+    linear-gradient(135deg, #fbfbfd 0%, var(--page) 42%, #f0f0f3 100%);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+}
+
+input::placeholder {
+  color: var(--subtle);
+}
+
+/* App layout component: sidebar on the left, music player on the right. */
+.app-shell {
+  display: grid;
+  grid-template-columns: 18rem minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem;
+  border-right: 1px solid var(--line);
+  background: var(--sidebar);
+  backdrop-filter: blur(28px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.4rem;
+}
+
+.brand-mark,
+.mini-cover {
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  background: linear-gradient(145deg, #ff2d55 0%, #ff375f 48%, #bf1d31 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.brand-mark {
+  width: 2.7rem;
+  height: 2.7rem;
+  border-radius: 10px;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.brand p,
+.brand h1,
+.track-copy p,
+.track-copy h2,
+.track-copy span,
+.section-head p,
+.section-head h3 {
+  margin: 0;
+}
+
+.brand p,
+.track-copy p,
+.section-head p {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.brand h1 {
+  font-size: 1.45rem;
+  letter-spacing: 0;
+}
+
+.side-nav {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.35rem 0;
+}
+
+.side-nav button {
+  min-height: 2.35rem;
+  border-radius: 8px;
+  padding: 0 0.8rem;
+  color: var(--muted);
+  background: transparent;
+  text-align: left;
+  font-weight: 700;
+}
+
+.side-nav button.active,
+.side-nav button:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* Login/signup and admin upload components. */
+.auth-panel,
+.upload-panel,
+.library-stats div {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.auth-panel,
+.upload-panel {
+  display: grid;
+  gap: 0.7rem;
+  padding: 0.9rem;
+}
+
+.auth-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.auth-head button,
+#refreshButton,
+#playAllButton {
+  min-height: 2.25rem;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 800;
+}
+
+.auth-panel input,
+.upload-panel input,
+.search-wrap,
+.comment-form input {
+  border: 1px solid transparent;
+  background: rgba(118, 118, 128, 0.12);
+  color: var(--text);
+  outline: 0;
+}
+
+.auth-panel input,
+.upload-panel input {
+  width: 100%;
+  min-height: 2.55rem;
+  border-radius: 8px;
+  padding: 0 0.75rem;
+}
+
+.primary-button,
+.file-button {
+  display: grid;
+  place-items: center;
+  min-height: 2.7rem;
+  border-radius: 999px;
+  font-weight: 800;
+}
+
+.primary-button {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.primary-button:disabled {
+  opacity: 0.7;
+}
+
+.file-button {
+  border: 1px solid var(--line);
+  color: var(--accent);
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.file-button input {
+  display: none;
+}
+
+.auth-panel p,
+.upload-panel p,
+#commentMessage {
+  min-height: 1.1rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.library-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+  margin-top: auto;
+}
+
+.library-stats div {
+  padding: 0.85rem;
+}
+
+.library-stats strong {
+  display: block;
+  font-size: 1.45rem;
+}
+
+.library-stats span,
+.time-row {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.main-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 1.1rem;
+  min-width: 0;
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+.topbar {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3.4rem;
+}
+
+.search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: min(34rem, 100%);
+  min-height: 2.45rem;
+  padding: 0 0.8rem;
+  border-radius: 999px;
+}
+
+.search-wrap input {
+  width: 100%;
+  min-height: 2.25rem;
+  border: 0;
+  outline: 0;
+  color: var(--text);
+  background: transparent;
+}
+
+.search-wrap span {
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.music-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22rem;
+  gap: 1.1rem;
+  min-height: 0;
+}
+
+.player-column {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: 1rem;
+  min-width: 0;
+}
+
+/* Now playing component: large selected-song display. */
+.now-playing {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr) 8rem;
+  align-items: center;
+  gap: 1.35rem;
+  min-height: 18rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1.5rem;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.54)),
+    linear-gradient(135deg, rgba(250, 36, 60, 0.18), rgba(255, 189, 200, 0.2));
+  box-shadow: var(--shadow);
+}
+
+.cover-art {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.28), transparent 35%),
+    linear-gradient(145deg, #ff2d55, #f94a65 46%, #9f1d2d);
+  box-shadow: 0 22px 42px rgba(250, 36, 60, 0.24);
+}
+
+.cover-art span {
+  font-size: clamp(3rem, 7vw, 5.8rem);
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 900;
+}
+
+.track-copy {
+  min-width: 0;
+}
+
+.track-copy h2 {
+  overflow: hidden;
+  margin: 0.25rem 0 0.5rem;
+  font-size: clamp(2.5rem, 5vw, 5.2rem);
+  line-height: 0.96;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.track-copy span {
+  display: block;
+  overflow: hidden;
+  max-width: 44rem;
+  color: var(--muted);
+  font-size: 1.02rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.audio-bars {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: 0.4rem;
+  height: 6.5rem;
+}
+
+.audio-bars i {
+  width: 0.38rem;
+  height: 26%;
+  border-radius: 999px;
+  background: var(--accent);
+  animation: bounce 900ms ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+.playing .audio-bars i {
+  animation-play-state: running;
+}
+
+.audio-bars i:nth-child(2) { animation-delay: 120ms; height: 70%; }
+.audio-bars i:nth-child(3) { animation-delay: 240ms; height: 45%; }
+.audio-bars i:nth-child(4) { animation-delay: 360ms; height: 88%; }
+.audio-bars i:nth-child(5) { animation-delay: 480ms; height: 58%; }
+.audio-bars i:nth-child(6) { animation-delay: 600ms; height: 36%; }
+
+@keyframes bounce {
+  0%, 100% { transform: scaleY(0.45); }
+  50% { transform: scaleY(1); }
+}
+
+/* Player controls component: seek bar, previous, play, next. */
+.controls {
+  display: grid;
+  gap: 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.95rem 1.2rem;
+  background: var(--surface);
+  backdrop-filter: blur(22px);
+}
+
+.button-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+}
+
+.icon-button,
+.play-button {
+  border-radius: 999px;
+  color: var(--text);
+  background: rgba(118, 118, 128, 0.12);
+  font-weight: 800;
+}
+
+.icon-button {
+  width: 4rem;
+  height: 2.45rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.play-button {
+  min-width: 5.6rem;
+  height: 3rem;
+  color: #ffffff;
+  background: var(--accent);
+}
+
+.time-row {
+  display: grid;
+  grid-template-columns: 3.4rem minmax(0, 1fr) 3.4rem;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+/* Music library component: fetched backend tracks render here. */
+.content-grid,
+.comments-panel {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-solid);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+.content-grid {
+  min-height: 20rem;
+}
+
+.comments-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  min-width: 0;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-head h3 {
+  font-size: 1.55rem;
+}
+
+.empty-state {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  min-height: 13rem;
+  gap: 0.4rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.empty-state strong {
+  color: var(--text);
+}
+
+.track-list {
+  display: grid;
+  max-height: 44vh;
+  overflow: auto;
+}
+
+.track-row {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) 5rem 7rem;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 4.1rem;
+  padding: 0 1rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  text-align: left;
+  background: transparent;
+}
+
+.track-row:hover,
+.track-row.active {
+  background: rgba(250, 36, 60, 0.07);
+}
+
+.track-row.active .track-meta strong {
+  color: var(--accent);
+}
+
+.mini-cover {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 900;
+}
+
+.track-meta {
+  min-width: 0;
+}
+
+.track-meta strong,
+.track-meta span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.track-meta strong {
+  color: var(--text);
+  font-size: 0.98rem;
+}
+
+.track-meta span {
+  margin-top: 0.12rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+/* Comments component: logged-in users write notes on each music file. */
+.comments-list {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  overflow: auto;
+  padding: 1rem;
+  color: var(--muted);
+}
+
+.comment-item {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfbfd;
+}
+
+.comment-item strong {
+  color: var(--accent);
+}
+
+.comment-item p {
+  margin: 0;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.comment-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6.5rem;
+  gap: 0.65rem;
+  padding: 0 1rem 1rem;
+}
+
+.comment-form input {
+  min-height: 2.65rem;
+  border-radius: 999px;
+  padding: 0 0.85rem;
+}
+
+.comment-form button {
+  border-radius: 999px;
+  color: #ffffff;
+  background: var(--accent);
+  font-weight: 800;
+}
+
+.comment-form button:disabled,
+.comment-form input:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+#commentMessage {
+  padding: 0 1rem 1rem;
+}
+
+@media (max-width: 1120px) {
+  .music-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .comments-panel {
+    min-height: 20rem;
+  }
+}
+
+@media (max-width: 880px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .side-nav {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .side-nav button {
+    text-align: center;
+  }
+
+  .library-stats {
+    margin-top: 0;
+  }
+
+  .now-playing {
+    grid-template-columns: 8rem minmax(0, 1fr);
+  }
+
+  .audio-bars {
+    display: none;
+  }
+
+  .topbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 560px) {
+  .main-panel,
+  .sidebar {
+    padding: 0.8rem;
+  }
+
+  .now-playing {
+    grid-template-columns: 1fr;
+  }
+
+  .cover-art {
+    width: min(68vw, 14rem);
+  }
+
+  .track-copy h2 {
+    white-space: normal;
+    font-size: 2.35rem;
+  }
+
+  .track-row {
+    grid-template-columns: 2.6rem minmax(0, 1fr) 3.5rem;
+  }
+
+  .track-row span:last-child {
+    display: none;
+  }
+
+  .comment-form {
+    grid-template-columns: 1fr;
+  }
+
+  .comment-form button {
+    min-height: 2.7rem;
+  }
+}
